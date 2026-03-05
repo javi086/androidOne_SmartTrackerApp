@@ -1,4 +1,4 @@
-package com.jj.smarttrackerapp.viewModels
+package com.jj.smarttrackerapp.views
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -13,10 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.jj.smarttrackerapp.models.Goal
+import com.jj.smarttrackerapp.models.GoalModel
 
 @Composable
-fun GoalDetail(goal: Goal) {
+fun GoalDetail(goal: GoalModel) {
     Column(
         modifier = Modifier
             .border(2.dp, MaterialTheme.colorScheme.primary)
@@ -35,7 +35,7 @@ fun GoalDetail(goal: Goal) {
         )
 
         Text(
-            text = "Category: "+goal.category,
+            text = "Category: "+goal.selectedCategory,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Left
