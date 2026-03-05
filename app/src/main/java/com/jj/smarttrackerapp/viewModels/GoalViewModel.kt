@@ -3,6 +3,7 @@ package com.jj.smarttrackerapp.viewModels
 import androidx.lifecycle.ViewModel
 import com.jj.smarttrackerapp.models.GoalModel
 import com.jj.smarttrackerapp.models.GoalCategories
+import com.jj.smarttrackerapp.models.GoalFrequencies
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,6 +40,35 @@ class GoalViewModel : ViewModel() {
         // 1. Handle the dropDown menu (Expand/Collapse)
         _uiGoalState.update {
         it.copy(isCategoryExpanded = !it.isCategoryExpanded)
+        }
+    }
+
+    fun updateSelectedCategory(category: GoalCategories){
+        _uiGoalState.update {
+            it.copy(
+                selectedCategory = category,
+                isCategoryExpanded = false
+            )
+
+        }
+    }
+
+    /*********************************************
+     * Frequencies (DropdownMenu)
+     *********************************************/
+    fun handleFrequencyDropdown(){
+        // 1. Handle the dropDown menu (Expand/Collapse)
+        _uiGoalState.update {
+            it.copy(isFrequencyExpanded = !it.isFrequencyExpanded)
+        }
+    }
+
+    fun updateFrequencySelected(frequency: GoalFrequencies){
+        _uiGoalState.update {
+            it.copy(
+                selectedFrequency = frequency,
+                isFrequencyExpanded = false
+            )
         }
     }
 

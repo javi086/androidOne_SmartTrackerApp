@@ -1,7 +1,7 @@
 package com.jj.smarttrackerapp.models
 
 enum class GoalCategories {
-    GENERAL,
+    NONE,
     HEALTH,
     FINANCES,
     CULTURE

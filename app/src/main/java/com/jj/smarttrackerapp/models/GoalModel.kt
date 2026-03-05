@@ -6,11 +6,13 @@ data class GoalModel(
     val id : Int = 0,
     val name : String = "", //Name of our goals
 
-    val selectedCategory : String = "General", // Category of our goals
-    val availableCategories: GoalCategories = GoalCategories.GENERAL,
+   // val selectedCategory : String = "", // Category of our goals
+    val selectedCategory: GoalCategories = GoalCategories.NONE,
     var isCategoryExpanded: Boolean = false,
 
-    val frequency : String = "Daily", // Frequency of our goals daily, weekly, etc
+    val selectedFrequency : GoalFrequencies = GoalFrequencies.DAILY, // Frequency of our goals daily, weekly, etc
+    var isFrequencyExpanded: Boolean = false,
+
     val target : Float = 0.0f, // Target of our goals I can be 1.5 weeks or kilometers, etc
     val reminder : Boolean = false, // This could be user to send reminders, true send reminder, false do not send reminder
    // val startDate : LocalDate, // This is the start date of our goal
